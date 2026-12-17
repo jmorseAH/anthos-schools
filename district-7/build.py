@@ -4,6 +4,8 @@
   python3 build.py --preview DIR   -> also writes single-file previews to DIR,
                                       with CSS, fonts and images inlined, so each
                                       page opens correctly on its own.
+  python3 build.py --artifact DIR  -> self-contained index.html and es.html for
+                                      a hosted Claude artifact (no print button).
 
 {{icon:name}} in src/*.html is replaced with a static SVG from src/icons.json
 (pre-rendered from the Anthos|Home brand icon set, anthos-icons.jsx). Icons
@@ -42,6 +44,18 @@ def inline(html):
     return re.sub(r'href="(index|es)\.html"', r'href="\1-preview.html"', html)
 
 
+def for_artifact(html):
+    """Self-contained page for a hosted artifact: the viewer blocks printing,
+    so the print button is dropped; language links keep their real names."""
+    html = re.sub(r'href="(index|es)-preview\.html"', r'href="\1.html"', inline(html))
+    return re.sub(r'\s*<button class="btn print-btn".*?</button>', "", html, flags=re.S)
+
+
+artifact_dir = None
+if "--artifact" in sys.argv:
+    artifact_dir = pathlib.Path(sys.argv[sys.argv.index("--artifact") + 1])
+    artifact_dir.mkdir(parents=True, exist_ok=True)
+
 preview_dir = None
 if "--preview" in sys.argv:
     preview_dir = pathlib.Path(sys.argv[sys.argv.index("--preview") + 1])
@@ -55,3 +69,6 @@ for src, out in PAGES.items():
         name = out.replace(".html", "-preview.html")
         (preview_dir / name).write_text(inline(html))
         print("preview", preview_dir / name)
+    if artifact_dir:
+        (artifact_dir / out).write_text(for_artifact(html))
+        print("artifact", artifact_dir / out)
