@@ -10,6 +10,9 @@ Public-facing page for families and heads of household at Community School Distr
 - `assets/`: logo and asterisk files taken from the V3 parent flyers.
 - `fonts/`: Champ and Riforma LL brand fonts. Confirm the web-font license before this goes on a public site.
 
+## Images
+No participant photos on this page for now. Use only the logo, asterisks and brand icons. Do not add participant photos until web-use consent is confirmed.
+
 ## Sources
 V3 parent flyers (split, text, photo), V2 Family Checklist, School Referral Guide, V5 Workflow Packet, V2 Engagement Plan, D7 district and PS 154 decks.
 
