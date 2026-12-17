@@ -40,8 +40,6 @@ p { margin: 0; }
 .ah-icon { color: var(--midnight); flex: none; display: inline-block; width: 40px; height: 40px; vertical-align: middle; }
 .ah-icon svg { width: 100%; height: 100%; display: block; }
 
-/* Draft banner (org policy): reviewer deletes this block to sign off */
-.draft-banner { position: sticky; top: 0; z-index: 30; background: var(--marigold); color: var(--ink); text-align: center; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 16px; font-weight: 400; }
 
 /* Header */
 .site-head { background: var(--midnight); color: var(--white); }
@@ -202,7 +200,7 @@ footer .meta { color: #5d5168; }
   .call-bar .btn-outline { border-color: var(--midnight); color: var(--midnight); }
 }
 @media print {
-  .draft-banner, .site-head, .hero, .ask, #paths, #what, #steps, .about, #faq, .contact, footer, .call-bar, .print-btn { display: none !important; }
+  .site-head, .hero, .ask, #paths, #what, #steps, .about, #faq, .contact, footer, .call-bar, .print-btn { display: none !important; }
   #checklist { padding: 0; }
   body { font-size: 12pt; }
   .checklist .box { border-width: 1.5px; }

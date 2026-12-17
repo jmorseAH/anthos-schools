@@ -1,5 +1,3 @@
-> **AI-ASSISTED DRAFT, REMOVE AFTER HUMAN REVIEW**
-
 # District 7 family page (Schools Pilot)
 
 Public-facing page for families and heads of household at Community School District 7 (Bronx) partner schools.
@@ -21,5 +19,5 @@ The Spanish page is an AI-assisted translation. It reuses wording from the V2 Fa
 ## Sources
 V3 parent flyers (split, text, photo), V2 Family Checklist, School Referral Guide, V5 Workflow Packet, V2 Engagement Plan, D7 district and PS 154 decks.
 
-## Sign-off
-To clear the draft flag, delete the `.draft-banner` element and the HTML comment in `src/page.html`, rebuild, and remove the line at the top of this file.
+## Review
+Draft flag cleared by program leadership, December 2026.
